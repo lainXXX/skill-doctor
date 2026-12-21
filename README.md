@@ -11,6 +11,8 @@ A Claude Code skill for evidence-based reviews of skill design, trigger boundari
 
 ## 安装
 
+**迁移当前版本**时，直接把 `skill-doctor` 目录复制到目标宿主的技能目录，保留入口 `SKILL.md`、完整的 `references/` 和许可证。无需原作者的环境或已安装的其他技能。
+
 需要支持本地 skills 的 Claude Code。skill 本体是 Markdown 指令与参考协议，无需安装 npm 或 Python 运行时依赖。Git 用于克隆或更新仓库。
 
 macOS / Linux：
@@ -55,7 +57,7 @@ Windows 示例：
 
 | 阶段 | 内容 |
 |------|------|
-| Gate | frontmatter、名称、危险模式和目标 skill 引用完整性 |
+| Gate | frontmatter、名称、危险模式、引用完整性及 G5 独立性、跨主机迁移和跨用户复用 |
 | Reference integrity | 检查 skill-doctor 自身参考协议是否齐全 |
 | Trigger | 正例、难负例和歧义查询的模拟触发实验 |
 | Structure / Anti-pattern | 步骤与失败分支，以及 AP1–AP15 反模式 |
@@ -68,6 +70,8 @@ Windows 示例：
 ## 报告结果
 
 报告包含 Summary、Gate Result、触发实验、优秀标准、结果保证、写作工艺、Findings 和 Priority Fixes。
+
+**独立资产是准入条件。** 将完整技能包交给另一台主机上的新用户，移除原作者的私有环境和历史上下文后，仍须能用正常输入完成核心任务。G5 任一项确认失败即 P0、🔴 BLOCKED，不具备独立 Skill 资格，不授星。证据不足时资格待核。仅静态检查通过不代表完成真实迁移测试。
 
 - **健康等级 🟢 / 🟡 / 🔴**：设计与使用风险；Gate 失败标记为 BLOCKED。
 - **优秀度 ⭐ / ⭐⭐ / ⭐⭐⭐**：质量与证据共同决定，纯 E0/E1 静态评估最多两星。
