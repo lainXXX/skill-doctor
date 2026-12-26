@@ -9,7 +9,7 @@ body:
     id: environment
     attributes:
       label: 版本与环境
-      description: skill-doctor 提交号、Claude Code 版本、评估模型和操作系统。
+      description: skill-doctor 提交号、Agent 宿主及版本、评估模型和操作系统。
     validations:
       required: true
   - type: textarea
